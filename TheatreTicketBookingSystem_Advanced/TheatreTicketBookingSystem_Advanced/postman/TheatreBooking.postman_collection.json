@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Theatre Ticket Booking Management System",
+    "description": "API tests matching the supplied AIET project specification.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "BookingAdd",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Rahul\",\n  \"movieName\": \"Kantara\",\n  \"showDate\": \"2026-12-01\",\n  \"showTime\": \"06:30 PM\",\n  \"seatsBooked\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/theatre-bookings"
+      }
+    },
+    {
+      "name": "BookingDisplay",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/theatre-bookings"
+      }
+    },
+    {
+      "name": "BookingGetById",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/theatre-bookings/1"
+      }
+    },
+    {
+      "name": "BookingUpdate",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Rahul\",\n  \"movieName\": \"Kantara\",\n  \"showDate\": \"2026-12-01\",\n  \"showTime\": \"09:00 PM\",\n  \"seatsBooked\": 3\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/theatre-bookings/1"
+      }
+    },
+    {
+      "name": "BookingCancel",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/theatre-bookings/1"
+      }
+    },
+    {
+      "name": "ReportByDate",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/theatre-bookings/reports/date?showDate=2026-12-01"
+      }
+    },
+    {
+      "name": "ReportByMovie",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/theatre-bookings/reports/movie?movieName=Kantara"
+      }
+    },
+    {
+      "name": "ReportByCustomer",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/theatre-bookings/reports/customer?customerName=Rahul"
+      }
+    }
+  ]
+}
