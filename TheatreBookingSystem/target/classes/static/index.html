@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CineBook - Theatre Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═════════════════════════ NAVBAR ═════════════════════════ -->
+<nav class="navbar navbar-expand-md navbar-dark app-navbar sticky-top">
+    <div class="container-xl">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+            <span class="brand-mark"><i class="bi bi-film"></i></span>
+            <span>CineBook <small class="brand-sub">Theatre Ticket Booking</small></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto gap-md-1">
+                <li class="nav-item"><a class="nav-link" href="#booking"><i class="bi bi-ticket-perforated me-1"></i>Book Tickets</a></li>
+                <li class="nav-item"><a class="nav-link" href="#bookings"><i class="bi bi-table me-1"></i>Bookings</a></li>
+                <li class="nav-item"><a class="nav-link" href="#reports"><i class="bi bi-bar-chart-line me-1"></i>Reports</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container-xl py-4" id="top">
+
+    <!-- ═════════════════════════ STATS ═════════════════════════ -->
+    <section class="row g-3 mb-4" aria-label="Summary">
+        <div class="col-12 col-md-4">
+            <div class="stat-card">
+                <span class="stat-icon bg-brand-soft"><i class="bi bi-journal-check"></i></span>
+                <div><div class="stat-value" id="statBookings">0</div><div class="stat-label">Total bookings</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+                <span class="stat-icon bg-indigo-soft"><i class="bi bi-person-video3"></i></span>
+                <div><div class="stat-value" id="statSeats">0</div><div class="stat-label">Seats sold</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+                <span class="stat-icon bg-green-soft"><i class="bi bi-currency-rupee"></i></span>
+                <div><div class="stat-value" id="statRevenue">₹0.00</div><div class="stat-label">Total revenue</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════ BOOKING (form + seat map) ═════════════════════════ -->
+    <section id="booking" class="row g-4 mb-5 anchor-offset">
+
+        <!-- Form -->
+        <div class="col-lg-5">
+            <div class="card card-soft h-100">
+                <div class="card-body p-4">
+                    <h2 class="section-title mb-1"><i class="bi bi-ticket-detailed me-2 text-brand"></i><span id="formTitle">New Booking</span></h2>
+                    <p class="text-muted small mb-3">Fill in the show details, then pick seats on the hall map.</p>
+
+                    <div id="editBanner" class="alert alert-warning d-none align-items-center justify-content-between py-2" role="status">
+                        <span><i class="bi bi-pencil-square me-1"></i>Editing booking <strong>#<span id="editId"></span></strong></span>
+                        <button type="button" class="btn btn-sm btn-outline-dark" id="cancelEditBtn">Cancel edit</button>
+                    </div>
+                    <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                    <form id="bookingForm" novalidate>
+                        <div class="mb-3">
+                            <label for="customerName" class="form-label">Customer name</label>
+                            <input type="text" class="form-control" id="customerName" maxlength="100"
+                                   placeholder="e.g. Aarav Sharma" autocomplete="off" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="movieName" class="form-label">Movie</label>
+                            <input type="text" class="form-control" id="movieName" maxlength="100" list="movieList"
+                                   placeholder="Type or pick a movie" autocomplete="off" required>
+                            <datalist id="movieList"></datalist>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label for="showDate" class="form-label">Show date</label>
+                                <input type="date" class="form-control" id="showDate" required>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="showTime" class="form-label">Show time</label>
+                                <select class="form-select" id="showTime" required>
+                                    <option value="">Select time</option>
+                                    <option>10:00 AM</option>
+                                    <option>01:30 PM</option>
+                                    <option>04:45 PM</option>
+                                    <option>06:30 PM</option>
+                                    <option>09:15 PM</option>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="unitPrice" class="form-label">Ticket price</label>
+                            <div class="input-group has-validation">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control" id="unitPrice" min="0.01" step="0.01" value="200" required>
+                                <span class="input-group-text">per seat</span>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+
+                        <!-- Live order summary -->
+                        <div class="order-summary mb-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="text-muted small">Selected seats</span>
+                                <span id="sumSeats" class="text-end"><span class="text-muted small">None yet</span></span>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-muted">Tickets</span>
+                                <span><span id="sumCount">0</span> × <span id="sumPrice">₹0.00</span></span>
+                            </div>
+                            <hr class="my-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Total amount</span>
+                                <span class="total-amount" id="sumTotal">₹0.00</span>
+                            </div>
+                            <div class="text-danger small mt-2 d-none" id="seatsFeedback"></div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-brand flex-grow-1" id="submitBtn">
+                                <span class="spinner-border spinner-border-sm d-none me-1" id="submitSpinner" aria-hidden="true"></span>
+                                <i class="bi bi-check2-circle me-1" id="submitIcon"></i><span id="submitLabel">Confirm Booking</span>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" id="resetBtn" title="Reset form">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seat map -->
+        <div class="col-lg-7">
+            <div class="card hall-card h-100">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                        <h2 class="section-title text-white mb-0"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Choose your seats</h2>
+                        <div class="legend" aria-hidden="true">
+                            <span><i class="legend-dot"></i>Available</span>
+                            <span><i class="legend-dot is-selected"></i>Selected</span>
+                            <span><i class="legend-dot is-booked"></i>Booked</span>
+                        </div>
+                    </div>
+                    <p class="hall-hint mb-2" id="hallHint" aria-live="polite">Choose a movie, date and show time to load live seat availability.</p>
+
+                    <div class="hall-scene" id="hallScene">
+                        <div class="hall-stage" id="hallStage">
+                            <div class="screen" aria-hidden="true"></div>
+                            <div class="seat-grid" id="seatGrid" role="group" aria-label="Seat map"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+                        <div class="hall-footer-text small">
+                            <span id="hallSelectedCount">0</span> seat(s) selected
+                            <span class="opacity-50 mx-1">·</span> max <span id="hallMax">10</span> per booking
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-light" id="clearSeatsBtn">
+                            <i class="bi bi-x-circle me-1"></i>Clear selection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════ BOOKINGS TABLE ═════════════════════════ -->
+    <section id="bookings" class="mb-5 anchor-offset">
+        <div class="card card-soft">
+            <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="section-title mb-0"><i class="bi bi-table me-2 text-brand"></i>All Bookings
+                        <span class="badge rounded-pill text-bg-light border ms-1" id="bookingCount">0</span></h2>
+                    <button class="btn btn-sm btn-outline-secondary" id="refreshBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-modern align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>ID</th><th>Customer</th><th>Movie</th><th>Date</th><th>Time</th>
+                            <th>Seats</th><th class="text-end">Qty</th><th class="text-end">Total</th>
+                            <th>Status</th><th class="text-end">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="bookingsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════ REPORTS ═════════════════════════ -->
+    <section id="reports" class="mb-5 anchor-offset">
+        <div class="card card-soft">
+            <div class="card-body p-4">
+                <h2 class="section-title mb-3"><i class="bi bi-bar-chart-line me-2 text-brand"></i>Reports</h2>
+
+                <ul class="nav nav-pills report-pills mb-3" id="reportTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabDate" type="button" role="tab">
+                            <i class="bi bi-calendar-event me-1"></i>By show date</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabMovie" type="button" role="tab">
+                            <i class="bi bi-camera-reels me-1"></i>By movie</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabCustomer" type="button" role="tab">
+                            <i class="bi bi-person me-1"></i>By customer</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="tabDate" role="tabpanel">
+                        <form id="repDateForm" class="row g-2 align-items-start" novalidate>
+                            <div class="col-sm-6 col-md-4">
+                                <input type="date" class="form-control" id="repDate" aria-label="Show date" required>
+                                <div class="invalid-feedback">Pick a show date.</div>
+                            </div>
+                            <div class="col-auto"><button class="btn btn-brand" type="submit"><i class="bi bi-search me-1"></i>Run report</button></div>
+                        </form>
+                    </div>
+                    <div class="tab-pane fade" id="tabMovie" role="tabpanel">
+                        <form id="repMovieForm" class="row g-2 align-items-start" novalidate>
+                            <div class="col-sm-6 col-md-4">
+                                <input type="text" class="form-control" id="repMovie" list="movieList" placeholder="Movie name" aria-label="Movie name" required>
+                                <div class="invalid-feedback">Enter a movie name.</div>
+                            </div>
+                            <div class="col-auto"><button class="btn btn-brand" type="submit"><i class="bi bi-search me-1"></i>Run report</button></div>
+                        </form>
+                    </div>
+                    <div class="tab-pane fade" id="tabCustomer" role="tabpanel">
+                        <form id="repCustomerForm" class="row g-2 align-items-start" novalidate>
+                            <div class="col-sm-6 col-md-4">
+                                <input type="text" class="form-control" id="repCustomer" placeholder="Customer name" aria-label="Customer name" required>
+                                <div class="invalid-feedback">Enter a customer name.</div>
+                            </div>
+                            <div class="col-auto"><button class="btn btn-brand" type="submit"><i class="bi bi-search me-1"></i>Run report</button></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div id="reportResult" class="report-result d-none mt-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <div>
+                            <h3 class="h6 mb-1" id="reportTitle"></h3>
+                            <div class="d-flex flex-wrap gap-2" id="reportBadges"></div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" id="clearReportBtn"><i class="bi bi-x-lg me-1"></i>Clear</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-modern align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>ID</th><th>Customer</th><th>Movie</th><th>Date</th><th>Time</th>
+                                <th>Seats</th><th class="text-end">Qty</th><th class="text-end">Total</th><th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody id="reportBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="app-footer text-center py-4">
+    <small>CineBook · Spring Boot REST API · MySQL · Bootstrap 5</small>
+</footer>
+
+<!-- ═════════════════════════ DELETE CONFIRM MODAL ═════════════════════════ -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Cancel booking?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-1">This will permanently cancel the booking and release its seats.</p>
+                <p class="mb-0 fw-semibold" id="deleteDetails"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep booking</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <span class="spinner-border spinner-border-sm d-none me-1" id="deleteSpinner" aria-hidden="true"></span>Yes, cancel it
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
