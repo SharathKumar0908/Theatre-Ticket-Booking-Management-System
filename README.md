@@ -131,3 +131,6 @@ live link
 
 See `docs/screenshots/` - live execution (form + seat map, bookings table, the three reports) and the MySQL
 `TheatreBookings` table. Add them with `![Seat map](docs/screenshots/01-booking-form-and-seat-map.png)`.
+
+output1:<img width="1848" height="972" alt="output-1" src="https://github.com/user-attachments/assets/3ac2eec6-eb71-4cb9-b07e-ecc5534d31d5" />
+
