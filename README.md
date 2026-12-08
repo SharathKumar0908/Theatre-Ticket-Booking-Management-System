@@ -140,6 +140,9 @@ output3:<img width="1886" height="957" alt="output-3" src="https://github.com/us
 
 output4:<img width="1875" height="956" alt="report by date" src="https://github.com/user-attachments/assets/ba282681-4703-4c2c-bf4e-3b384d2f0bc7" />
 
+output5:<img width="1875" height="959" alt="report by movie" src="https://github.com/user-attachments/assets/39e91036-9901-44a6-9ee3-d371b3f8baae" />
+
+
 
 
 
