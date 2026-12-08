@@ -134,3 +134,6 @@ See `docs/screenshots/` - live execution (form + seat map, bookings table, the t
 
 output1:<img width="1848" height="972" alt="output-1" src="https://github.com/user-attachments/assets/3ac2eec6-eb71-4cb9-b07e-ecc5534d31d5" />
 
+output2:<img width="1898" height="933" alt="output-2" src="https://github.com/user-attachments/assets/07b02f6c-0eb9-4417-8304-0fd975537053" />
+
+
