@@ -125,7 +125,7 @@ database/schema.sql
 
 ## Screenshots
 live link
-https://theatre-ticket-booking-management-system-production.up.railway.app/
+theater-booking-system-production-f0bc23a3.up.railway.app
 
 See `docs/screenshots/` - live execution (form + seat map, bookings table, the three reports) and the MySQL
 `TheatreBookings` table. Add them with `![Seat map](docs/screenshots/01-booking-form-and-seat-map.png)`.
