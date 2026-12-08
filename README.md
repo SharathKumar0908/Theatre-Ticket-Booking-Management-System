@@ -142,6 +142,9 @@ output4:<img width="1875" height="956" alt="report by date" src="https://github.
 
 output5:<img width="1875" height="959" alt="report by movie" src="https://github.com/user-attachments/assets/39e91036-9901-44a6-9ee3-d371b3f8baae" />
 
+output6:<img width="1870" height="955" alt="report by name" src="https://github.com/user-attachments/assets/75bfce99-3925-47e6-8d94-a56f8b0186a7" />
+
+
 
 
 
