@@ -138,5 +138,8 @@ output2:<img width="1898" height="933" alt="output-2" src="https://github.com/us
 
 output3:<img width="1886" height="957" alt="output-3" src="https://github.com/user-attachments/assets/880e7d98-fa9b-4afc-be25-4db5758b6cfa" />
 
+output4:<img width="1875" height="956" alt="report by date" src="https://github.com/user-attachments/assets/ba282681-4703-4c2c-bf4e-3b384d2f0bc7" />
+
+
 
 
